@@ -24,6 +24,12 @@ pub fn download(
     );
     let error_log = staging.path().join("errors.log");
     let mut command = Command::new("yt-dlp");
+    #[cfg(target_os = "macos")]
+    {
+        let mut paths: Vec<_> = std::env::split_paths(&std::env::var_os("PATH").unwrap_or_default()).collect();
+        paths.extend([PathBuf::from("/opt/homebrew/bin"), PathBuf::from("/usr/local/bin")]);
+        command.env("PATH", std::env::join_paths(paths)?);
+    }
     if store.is_none() {
         command.args([
             "--no-simulate",

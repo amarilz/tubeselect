@@ -1,3 +1,4 @@
+import { version } from "../tauri.conf.json";
 import React, {useEffect,useState} from 'react'
 import {createRoot} from 'react-dom/client'
 import {invoke} from '@tauri-apps/api/core'
@@ -39,7 +40,7 @@ function App(){
   const list=setup?[]:videos?data.videos:data.channels
   const form=setup?'Database SQLite':panel
   return <>
-    <header><strong><Play fill="currentColor"/>TubeSelect</strong>
+    <header><strong><Play fill="currentColor"/>TubeSelect <small>v{version}</small></strong>
     {!setup&&<>
       <button onClick={()=>setPanel('Download from link')}><Link/>Link</button>
       <button disabled={data.busy} onClick={()=>setPanel('Add channel')}><Plus/>Channel</button>

@@ -2,6 +2,16 @@
 
 Follow YouTube channels through public Atom feeds and download selected videos without an API key. TubeSelect uses Rust, Tauri and React.
 
+## Install on macOS
+
+Download the universal DMG from GitHub Releases and drag TubeSelect into Applications. Install the download tools with `brew install yt-dlp deno ffmpeg`. Open TubeSelect and select or create a database before running sync.
+
+To run sync daily at 8 PM, add this line with `crontab -e`.
+
+```cron
+0 20 * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin /Applications/TubeSelect.app/Contents/MacOS/tubeselect sync >> "$HOME/tubeselect-sync.log" 2>&1
+```
+
 ## Getting started
 
 Install Node.js, npm, Rust, `curl` and `yt-dlp` and make sure they are on your PATH. Install Deno for JavaScript support in yt-dlp and FFmpeg to merge separate audio and video streams. On macOS, run `brew install yt-dlp deno ffmpeg`.
@@ -28,5 +38,9 @@ In **Settings**, choose a download folder. Clear the field and save to restore t
 With the default Cargo installation, add this line using `crontab -e` to run daily at 8 PM.
 
 ```cron
-0 20 * * * "$HOME/.cargo/bin/tubeselect" sync >> "$HOME/tubeselect-sync.log" 2>&1
+0 20 * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin "$HOME/.cargo/bin/tubeselect" sync >> "$HOME/tubeselect-sync.log" 2>&1
 ```
+
+## Releases
+
+For a new release, update the version in Cargo.toml and tauri.conf.json, run `npm version X.Y.Z --no-git-tag-version` with the same version and refresh Cargo.lock with `cargo check`. Commit the changes and merge into main. GitHub Actions publishes the universal DMG once per version with notes from Conventional Commits.

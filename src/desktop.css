@@ -26,3 +26,5 @@ h2,main>form p,main>form label:first-of-type {width:100%;margin:0;overflow-wrap:
 input:not([type=checkbox]) {width:100%;margin:8px 0}
 footer {overflow:auto;max-height:22vh;overflow-wrap:anywhere}
 [role=alert] {color:#ff9090}
+
+header strong small { font-size: 12px; font-weight: 400; opacity: 0.75; }
