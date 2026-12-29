@@ -40,6 +40,8 @@ function App(){
   const videos=page==='New videos'
   const list=setup?[]:videos?data.videos:data.channels
   const form=setup?'Database SQLite':panel
+  const downloading=Object.values(data?.positions??{}).includes(0)
+  const percent=data?.status.match(/^Downloading · (\d+(?:\.\d+)?)%/)?.[1]
   return <>
     <header><strong><Play fill="currentColor"/>TubeSelect <small>v{version}</small></strong>
     {!setup&&<>
@@ -90,7 +92,11 @@ function App(){
         </button>
       </form>
     </dialog>}
-    <footer role="status">{error||data?.status||data?.directory}</footer>
+    <footer role="status">
+      {downloading&&<progress aria-label="Download progress" max={100} value={percent}/>}
+      {error&&<div role="alert">{error}</div>}
+      {data?.status||data?.directory}
+    </footer>
   </>
 }
 createRoot(document.getElementById('root')).render(<App/>)

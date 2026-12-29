@@ -25,6 +25,12 @@ main>form {flex-wrap:wrap;background:#202329;border-radius:12px;padding:20px;mar
 h2,main>form p,main>form label:first-of-type {width:100%;margin:0;overflow-wrap:anywhere}
 input:not([type=checkbox]) {width:100%;margin:8px 0}
 footer {overflow:auto;max-height:22vh;overflow-wrap:anywhere}
+footer progress {display:block;width:100%;height:8px;margin-bottom:10px;accent-color:#ef5259}
+footer progress::-webkit-progress-bar {background:#393e47;border-radius:8px;overflow:hidden}
+footer progress::-webkit-progress-value {background:#ef5259;border-radius:8px}
+footer progress:indeterminate {background:linear-gradient(90deg,transparent,#ef5259,transparent) 0/50% 100% no-repeat;animation:downloading 1.4s linear infinite}
+footer progress:indeterminate::-webkit-progress-bar {background:transparent}
+@keyframes downloading {from {background-position:-100%} to {background-position:200%}}
 [role=alert] {color:#ff9090}
 
 header strong small { font-size: 12px; font-weight: 400; opacity: 0.75; }
