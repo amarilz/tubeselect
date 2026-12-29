@@ -4,7 +4,47 @@ Follow YouTube channels through public Atom feeds and download selected videos w
 
 ## Install on macOS
 
-Download the universal DMG from GitHub Releases and drag TubeSelect into Applications. Install the download tools with `brew install yt-dlp deno ffmpeg`. Open TubeSelect and select or create a database before running sync.
+Build the DMG from your local checkout on macOS. Run the commands below from the repository root, where `Cargo.toml` and `package.json` are located.
+
+### Build the universal DMG locally
+
+1. Install [Homebrew](https://brew.sh/) and [Rust with rustup](https://rustup.rs/). If the Xcode Command Line Tools are missing, run `xcode-select --install` and finish the installation.
+2. Install Node.js, npm and the download tools.
+
+   ```sh
+   brew install node yt-dlp deno ffmpeg
+   ```
+
+3. Install both macOS Rust targets and the locked npm dependencies, then build the DMG.
+
+   ```sh
+   rustup target add aarch64-apple-darwin x86_64-apple-darwin
+   npm ci
+   bash scripts/build-dmg.sh
+   ```
+
+   The script builds the frontend and app, signs the bundle ad hoc and verifies the disk image, signature, architectures and version. The resulting DMG works on both Apple silicon and Intel Macs.
+
+### Install and open TubeSelect
+
+1. Open the locally built DMG for the current project version.
+
+   ```sh
+   version=$(node -p 'require("./tauri.conf.json").version')
+   open "target/universal-apple-darwin/release/bundle/dmg/TubeSelect_${version}_universal.dmg"
+   ```
+
+2. Quit TubeSelect if it is running. Drag **TubeSelect** into **Applications** and choose **Replace** if you are updating an existing installation. Eject the disk image.
+3. Open **TubeSelect** from **Applications**. If macOS blocks the first launch because it cannot verify the developer, follow [Apple’s instructions](https://support.apple.com/en-us/102445) for opening an app you trust.
+4. Choose **Create new** and enter a path such as `~/Documents/tubeselect.sqlite3`, or choose **Open existing** and enter your existing SQLite database path. In **Channels**, add a channel using its `UC…` ID or `/channel/…` link, then click **Refresh**.
+
+### Run sync from Terminal or cron
+
+After setting up the database, run this command to refresh feeds and download pending videos at up to 360p without opening the window.
+
+```sh
+/Applications/TubeSelect.app/Contents/MacOS/tubeselect sync
+```
 
 To run sync daily at 8 PM, add this line with `crontab -e`.
 
@@ -12,7 +52,7 @@ To run sync daily at 8 PM, add this line with `crontab -e`.
 0 20 * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin /Applications/TubeSelect.app/Contents/MacOS/tubeselect sync >> "$HOME/tubeselect-sync.log" 2>&1
 ```
 
-## Getting started
+## Install the executable with Cargo
 
 Install Node.js, npm, Rust, `curl` and `yt-dlp` and make sure they are on your PATH. Install Deno for JavaScript support in yt-dlp and FFmpeg to merge separate audio and video streams. On macOS, run `brew install yt-dlp deno ffmpeg`.
 
@@ -35,7 +75,7 @@ In **Settings**, choose a download folder. Clear the field and save to restore t
 
 `tubeselect sync` updates feeds in the configured database and downloads all pending videos one at a time as MP4 files at up to 360p. It runs without opening the desktop app. If a feed or download fails, the command continues with the remaining items, reports the error on stderr and exits with a nonzero status. Failed downloads stay pending.
 
-With the default Cargo installation, add this line using `crontab -e` to run daily at 8 PM.
+If you installed with Cargo, use this line instead in `crontab -e` to run daily at 8 PM.
 
 ```cron
 0 20 * * * PATH=/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin "$HOME/.cargo/bin/tubeselect" sync >> "$HOME/tubeselect-sync.log" 2>&1
