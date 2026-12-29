@@ -14,6 +14,7 @@ function App(){
   const [page,setPage]=useState('New videos')
   const [panel,setPanel]=useState('')
   const [error,setError]=useState('')
+  const [deletion,setDeletion]=useState(null)
   async function send(action,input='',quality=360,shorts=false){
     try{
       const result=await invoke('desktop',{action,input,quality:Number(quality),shorts})
@@ -73,12 +74,22 @@ function App(){
           <div><b>{item.title||item.name}</b><small>{videos?item.channel:item.shorts?'Shorts included':'Shorts excluded'}</small>
           {videos&&data.errors[item.id]&&<p role="alert">{data.errors[item.id]}</p>}</div>
           {videos&&(position===undefined?<form onSubmit={submit}><input type="hidden" name="input" value={item.id}/><Quality/><button value="download"><Download/>MP4</button></form>:<small>{position?'Queued · '+position:'Download…'}</small>)}
-          <button disabled={position!==undefined} aria-label={videos?'Discard video':'Remove channel'} onClick={()=>{
-            if(confirm(videos?'Permanently discard this video?':'Remove this channel?'))send(videos?'discard':'remove',item.id)
-          }}><Trash2/></button>
+          <button disabled={position!==undefined} aria-label={videos?'Discard video':'Remove channel'}
+            onClick={()=>setDeletion({id:item.id,name:item.title||item.name,video:videos})}><Trash2/></button>
         </article>
       })}
     </main>
+    {deletion&&<dialog ref={dialog=>{if(dialog&&!dialog.open)dialog.showModal()}}
+      aria-labelledby="delete-title" onClose={()=>setDeletion(null)}>
+      <h2 id="delete-title">{deletion.video?'Permanently discard this video?':'Remove this channel?'}</h2>
+      <p>{deletion.name}</p>
+      <form method="dialog">
+        <button autoFocus>Cancel</button>
+        <button className="primary" onClick={()=>send(deletion.video?'discard':'remove',deletion.id)}>
+          {deletion.video?'Discard':'Remove'}
+        </button>
+      </form>
+    </dialog>}
     <footer role="status">{error||data?.status||data?.directory}</footer>
   </>
 }

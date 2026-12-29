@@ -28,3 +28,6 @@ footer {overflow:auto;max-height:22vh;overflow-wrap:anywhere}
 [role=alert] {color:#ff9090}
 
 header strong small { font-size: 12px; font-weight: 400; opacity: 0.75; }
+dialog {background:#202329;color:inherit;border:1px solid #393e47;border-radius:12px;padding:24px;max-width:440px;overflow-wrap:anywhere}
+dialog::backdrop {background:#0009}
+dialog form {justify-content:flex-end}
