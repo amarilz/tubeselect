@@ -86,5 +86,5 @@ jobs:
           TAG: ${{ needs.prepare.outputs.tag }}
         run: |
           version="${TAG#v}"
-          gh release create "$TAG" "Retake_${version}_universal.dmg" \
+          gh release create "$TAG" "TubeSelect_${version}_universal.dmg" \
             --target "$GITHUB_SHA" --title "TubeSelect $TAG" --notes-file release-notes.md
